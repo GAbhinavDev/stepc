@@ -3,3 +3,4 @@ set -eu
 cd "$(dirname "$0")"
 node test/core.cjs
 node test/differential.cjs
+node test/ui.cjs

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StepC — one instruction at a time</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header><p class="eyebrow">STEPC / LOCAL PROTOTYPE</p><h1>Turn time around.</h1><p>Compile a small C-like program. Step an instruction, then undo it. This is not a full C compiler.</p></header>
+  <section class="workspace" aria-label="Program and machine">
+    <article class="panel editor">
+      <div class="heading"><span>01 / SOURCE</span><h2>Make a program</h2></div>
+      <label for="example">Example</label>
+      <select id="example"><option value="shadow">Shadowed variables</option><option value="short">Short circuit</option><option value="invalid">Invalid program</option></select>
+      <label for="source">Source</label>
+      <textarea id="source" rows="9" maxlength="2000" spellcheck="false"></textarea>
+      <div class="controls"><button id="compile" type="button">Compile &amp; reset</button><button id="correct" type="button">Load correction</button></div>
+      <p id="diagnostic" class="notice" role="status"></p>
+      <p class="hint">Editing pauses execution. Compile again before stepping. Try the invalid example to see a diagnostic and its correction.</p>
+    </article>
+    <article class="panel machine">
+      <div class="heading"><span>02 / MACHINE</span><h2>Move one instruction</h2></div>
+      <div class="controls"><button id="back" type="button">← Back</button><button id="step" type="button">Step →</button><button id="run" type="button">Run</button><button id="pause" type="button">Pause</button></div>
+      <p id="action" class="action" aria-live="polite"></p>
+      <p id="history" class="hint"></p>
+      <h3>Source span</h3><pre id="highlight" class="source-view"></pre>
+      <h3>Slots</h3><div id="slots"></div>
+      <p id="stack" class="hint"></p>
+    </article>
+  </section>
+  <section class="panel"><div class="heading"><span>03 / MAPPING</span><h2>Bytecode ↔ syntax</h2></div><p class="hint">Each instruction points to a node and UTF-16 source span. The marked span may be a composite expression.</p><div class="mapping"><div><h3>Instructions</h3><ol id="code" class="code"></ol></div><div><h3>Syntax nodes</h3><ol id="nodes" class="code"></ol></div></div></section>
+  <footer>Local, bounded, deterministic prototype. No network requests. See README for grammar, tests and limitations.</footer>
+</main>
+<script src="../src/core.js"></script><script src="app.js"></script>
+</body></html>
